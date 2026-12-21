@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>슬리더링크 (Slitherlink)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- 첫 번째 화면: 시작 화면 -->
+    <section id="start-screen" class="screen active" aria-label="시작 화면">
+      <div class="card start-card">
+        <div class="logo-badge">LOGIC PUZZLE</div>
+        <h1 class="game-title">슬리더링크</h1>
+        <p class="game-subtitle">숫자 힌트를 따라 단 하나의 닫힌 루프를 완성하세요.</p>
+
+        <div class="rules-box">
+          <h2 class="rules-heading">게임 규칙</h2>
+          <ol class="rules-list">
+            <li>주어진 숫자를 힌트로 숨겨진 루프 도형을 찾는 것을 목표로 한다.</li>
+            <li>숫자는 해당 칸을 지나는 선의 개수를 의미한다.</li>
+            <li>숫자가 없는 칸 주변에는 몇 개의 선이 지나던 상관없다.</li>
+            <li>루프 도형은 홀수 점이 없는 하나의 n각형 도형을 의미한다.</li>
+            <li>루프 도형을 이루는 선은 서로 교차하지 않으며, 꼭짓점끼리 붙어있지 않다.</li>
+          </ol>
+        </div>
+
+        <div class="controls-guide">
+          <span><strong>조작 방법:</strong> 점과 점 사이의 변을 클릭하면 선이 그려지고, 한 번 더 클릭하면 선이 지워집니다.</span>
+        </div>
+
+        <button id="start-btn" class="btn btn-primary btn-large" type="button">
+          게임 시작
+        </button>
+      </div>
+    </section>
+
+    <!-- 두 번째 화면: 게임 플레이 화면 -->
+    <section id="game-screen" class="screen" aria-label="게임 화면">
+      <div class="card game-card">
+        <header class="game-header">
+          <div class="stage-meta">
+            <span id="stage-title" class="stage-title">연습 문제 (1/17)</span>
+            <span id="stage-size" class="stage-badge">4 × 4</span>
+            <span id="stage-difficulty" class="difficulty-badge">입문</span>
+          </div>
+          <div class="progress-track" aria-label="진행률">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </header>
+
+        <div id="status-banner" class="status-banner" role="status" aria-live="polite">
+          변을 클릭해 선을 연결해 보세요.
+        </div>
+
+        <main class="board-wrapper">
+          <svg id="puzzle-board" class="board-svg" role="img" aria-label="슬리더링크 퍼즐판"></svg>
+        </main>
+
+        <footer class="game-footer">
+          <button id="reset-btn" class="btn btn-secondary" type="button">
+            초기화
+          </button>
+          <button id="next-btn" class="btn btn-primary" type="button" disabled>
+            다음 게임
+          </button>
+        </footer>
+      </div>
+    </section>
+
+    <!-- 세 번째 화면: 전체 완료 축하 화면 -->
+    <section id="complete-screen" class="screen" aria-label="전체 완료 화면">
+      <div class="card complete-card">
+        <div class="trophy-icon" aria-hidden="true">🏆</div>
+        <h1 class="complete-title">모든 퍼즐을 클리어했습니다!</h1>
+        <p class="complete-desc">
+          연습 문제부터 최종 8×8 마스터 스테이지까지<br />
+          총 <strong>17개</strong>의 슬리더링크 루프를 모두 완벽하게 풀어내셨습니다.
+        </p>
+        <div class="complete-stats">
+          <div class="stat-item">
+            <span class="stat-label">완료 스테이지</span>
+            <span class="stat-value">17 / 17</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">최고 난이도</span>
+            <span class="stat-value">8 × 8 마스터</span>
+          </div>
+        </div>
+        <button id="home-btn" class="btn btn-primary btn-large" type="button">
+          처음으로
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
